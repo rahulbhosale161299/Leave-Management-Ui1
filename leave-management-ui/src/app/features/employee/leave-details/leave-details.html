@@ -1,0 +1,129 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <!-- Loading Spinner -->
+      @if (loading) {
+        <div class="text-center my-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      }
+
+      <!-- Leave Details Card -->
+      @if (!loading && leave) {
+        <div class="card shadow">
+          <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Leave Request Details</h4>
+            <span [class]="getStatusClass(leave.status)">
+              <i class="bi {{getStatusIcon(leave.status)}} me-1"></i>
+              {{leave.statusName}}
+            </span>
+          </div>
+          <div class="card-body">
+            <!-- Employee Info -->
+            <div class="row mb-4">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-person-circle fs-1 me-3 text-primary"></i>
+                  <div>
+                    <h5 class="mb-1">{{leave.employeeName}}</h5>
+                    <p class="text-muted mb-0">Employee ID: {{leave.employeeId}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 text-md-end">
+                <small class="text-muted">Applied on: {{leave.createdAt | date:'dd/MM/yyyy HH:mm'}}</small>
+              </div>
+            </div>
+            <!-- Leave Details Grid -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="border rounded p-3 mb-3">
+                  <small class="text-muted d-block">Leave Type</small>
+                  <strong class="fs-5">{{leave.leaveTypeName}}</strong>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded p-3 mb-3">
+                  <small class="text-muted d-block">Total Days</small>
+                  <strong class="fs-5">{{leave.totalDays}} day{{leave.totalDays > 1 ? 's' : ''}}</strong>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="border rounded p-3 mb-3">
+                  <small class="text-muted d-block">Start Date</small>
+                  <strong>{{leave.startDate | date:'fullDate'}}</strong>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="border rounded p-3 mb-3">
+                  <small class="text-muted d-block">End Date</small>
+                  <strong>{{leave.endDate | date:'fullDate'}}</strong>
+                </div>
+              </div>
+            </div>
+            <!-- Reason -->
+            <div class="mb-4">
+              <label class="form-label fw-bold">Reason for Leave</label>
+              <div class="border rounded p-3 bg-light">
+                <p class="mb-0">{{leave.reason}}</p>
+              </div>
+            </div>
+            <!-- Admin Remarks (if any) -->
+            @if (leave.adminRemarks) {
+              <div class="mb-4">
+                <label class="form-label fw-bold">Admin Remarks</label>
+                <div class="border rounded p-3" [class.bg-success-light]="leave.status === 2"
+                  [class.bg-danger-light]="leave.status === 3">
+                  <p class="mb-0">{{leave.adminRemarks}}</p>
+                </div>
+              </div>
+            }
+            <!-- Approval Details (if approved/rejected) -->
+            @if (leave.approverName) {
+              <div class="row">
+                <div class="col-md-6">
+                  <small class="text-muted d-block">Processed By</small>
+                  <strong>{{leave.approverName}}</strong>
+                </div>
+                @if (leave.approvedAt) {
+                  <div class="col-md-6">
+                    <small class="text-muted d-block">Processed On</small>
+                    <strong>{{leave.approvedAt | date:'dd/MM/yyyy HH:mm'}}</strong>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+          <!-- Card Footer with Actions -->
+          <div class="card-footer bg-white">
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-outline-secondary" (click)="goBack()">
+                <i class="bi bi-arrow-left"></i> Back
+              </button>
+              @if (canCancel()) {
+                <button class="btn btn-danger" (click)="cancelLeave()">
+                  <i class="bi bi-x-circle"></i> Cancel Request
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Not Found Message -->
+      @if (!loading && !leave) {
+        <div class="alert alert-warning text-center py-4">
+          <i class="bi bi-exclamation-triangle display-4 d-block mb-3"></i>
+          <h5>Leave request not found</h5>
+          <button class="btn btn-primary mt-3" (click)="goBack()">
+            <i class="bi bi-arrow-left"></i> Go Back
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

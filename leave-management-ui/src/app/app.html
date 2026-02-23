@@ -1,0 +1,21 @@
+
+@if (authService.isLoggedIn()) {
+  <app-header></app-header>
+}
+
+<div class="container-fluid">
+  <div class="row">
+    @if (authService.isLoggedIn()) {
+      <div class="col-md-2 p-0">
+        <app-sidebar></app-sidebar>
+      </div>
+    }
+    <div class="col-md-10" [class.col-md-12]="!authService.isLoggedIn()">
+      <main class="p-3">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

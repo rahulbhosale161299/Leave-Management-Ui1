@@ -1,0 +1,182 @@
+<div class="container-fluid mt-4">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">
+      <i class="bi bi-list-check me-2"></i>
+      All Leave Requests
+    </h3>
+    <span class="text-muted">Total: {{totalCount}} requests</span>
+  </div>
+
+  <!-- Filters Card -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <!-- Search -->
+        <div class="col-md-5">
+          <label class="form-label">Search</label>
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search by employee or reason..."
+              [(ngModel)]="searchTerm" (keyup.enter)="onSearch()">
+              <button class="btn btn-outline-primary" type="button" (click)="onSearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" [(ngModel)]="statusFilter" (change)="onFilterChange()">
+              @for (option of statusOptions; track option) {
+                <option [value]="option.value">
+                  {{option.label}}
+                </option>
+              }
+            </select>
+          </div>
+
+          <!-- Clear Filters -->
+          <div class="col-md-2 d-flex align-items-end">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="bi bi-eraser me-1"></i> Clear
+            </button>
+          </div>
+
+          <!-- Results Info -->
+          <div class="col-md-2 d-flex align-items-end">
+            <div class="text-muted w-100 text-end">
+              <small>Showing {{leaves.length}} of {{totalCount}}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    @if (loading) {
+      <div class="text-center my-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    }
+
+    <!-- Leaves Table -->
+    @if (!loading) {
+      <div class="card shadow">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th (click)="onSort('employee')" style="cursor: pointer;" class="user-select-none">
+                    Employee
+                    <i class="bi ms-1"
+                      [class.bi-arrow-up]="sortBy === 'employee' && sortAscending"
+                    [class.bi-arrow-down]="sortBy === 'employee' && !sortAscending"></i>
+                  </th>
+                  <th (click)="onSort('leaveType')" style="cursor: pointer;" class="user-select-none">
+                    Type
+                    <i class="bi ms-1"
+                      [class.bi-arrow-up]="sortBy === 'leaveType' && sortAscending"
+                    [class.bi-arrow-down]="sortBy === 'leaveType' && !sortAscending"></i>
+                  </th>
+                  <th (click)="onSort('startDate')" style="cursor: pointer;" class="user-select-none">
+                    Start Date
+                    <i class="bi ms-1"
+                      [class.bi-arrow-up]="sortBy === 'startDate' && sortAscending"
+                    [class.bi-arrow-down]="sortBy === 'startDate' && !sortAscending"></i>
+                  </th>
+                  <th (click)="onSort('endDate')" style="cursor: pointer;" class="user-select-none">
+                    End Date
+                    <i class="bi ms-1"
+                      [class.bi-arrow-up]="sortBy === 'endDate' && sortAscending"
+                    [class.bi-arrow-down]="sortBy === 'endDate' && !sortAscending"></i>
+                  </th>
+                  <th>Days</th>
+                  <th (click)="onSort('status')" style="cursor: pointer;" class="user-select-none">
+                    Status
+                    <i class="bi ms-1"
+                      [class.bi-arrow-up]="sortBy === 'status' && sortAscending"
+                    [class.bi-arrow-down]="sortBy === 'status' && !sortAscending"></i>
+                  </th>
+                  <th>Reason</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (leave of leaves; track leave) {
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-person-circle me-2 fs-5 text-primary"></i>
+                        <div>
+                          <div class="fw-bold">{{leave.employeeName}}</div>
+                          <small class="text-muted">ID: {{leave.employeeId}}</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge bg-info">{{leave.leaveTypeName}}</span></td>
+                    <td>{{leave.startDate | date:'dd/MM/yyyy'}}</td>
+                    <td>{{leave.endDate | date:'dd/MM/yyyy'}}</td>
+                    <td><span class="badge bg-secondary">{{leave.totalDays}}</span></td>
+                    <td>
+                      <span [class]="getStatusClass(leave.status)">
+                        <i class="bi {{getStatusIcon(leave.status)}} me-1"></i>
+                        {{leave.statusName}}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="text-truncate d-inline-block" style="max-width: 150px;"
+                        [title]="leave.reason">
+                        {{leave.reason | slice:0:30}}{{leave.reason.length > 30 ? '...' : ''}}
+                      </span>
+                    </td>
+                    <td>
+                      <a [routerLink]="['/admin/leaves', leave.id]" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-eye"></i> View
+                      </a>
+                    </td>
+                  </tr>
+                }
+                @if (leaves.length === 0) {
+                  <tr>
+                    <td colspan="8" class="text-center py-5">
+                      <i class="bi bi-calendar-x display-1 d-block mb-3 text-muted"></i>
+                      <h5 class="text-muted">No leave requests found</h5>
+                      <p class="text-muted mb-0">Try adjusting your search or filter criteria</p>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+      <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="onPageChange(currentPage - 1)" style="cursor: pointer;">
+              <i class="bi bi-chevron-left"></i> Previous
+            </a>
+          </li>
+          @for (page of [].constructor(totalPages); track page; let i = $index) {
+            <li class="page-item"
+              [class.active]="currentPage === i + 1">
+              <a class="page-link" (click)="onPageChange(i + 1)" style="cursor: pointer;">{{i + 1}}</a>
+            </li>
+          }
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <a class="page-link" (click)="onPageChange(currentPage + 1)" style="cursor: pointer;">
+              Next <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    }
+  </div>

@@ -1,0 +1,43 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+      <div class="card shadow border-0">
+        <div class="card-body p-5">
+          <!-- Error Icon -->
+          <div class="mb-4">
+            <i class="bi bi-shield-lock-fill text-danger" style="font-size: 5rem;"></i>
+          </div>
+          
+          <!-- Error Code -->
+          <h1 class="display-1 fw-bold text-danger">403</h1>
+          
+          <!-- Error Title -->
+          <h2 class="mb-3">Access Denied</h2>
+          
+          <!-- Error Message -->
+          <p class="lead text-muted mb-4">
+            You don't have permission to access this page.
+          </p>
+          
+          <!-- Error Description -->
+          <div class="alert alert-warning mb-4">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            If you believe this is an error, please contact your system administrator.
+          </div>
+          
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-center gap-3">
+            <a routerLink="/" class="btn btn-primary">
+              <i class="bi bi-house-door me-2"></i>
+              Go to Dashboard
+            </a>
+            <button class="btn btn-outline-secondary" onclick="history.back()">
+              <i class="bi bi-arrow-left me-2"></i>
+              Go Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

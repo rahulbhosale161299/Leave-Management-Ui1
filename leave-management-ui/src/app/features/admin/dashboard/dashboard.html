@@ -1,0 +1,163 @@
+<div class="container-fluid mt-4">
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">
+      <i class="bi bi-speedometer2 me-2"></i>
+      Admin Dashboard
+    </h3>
+    <div class="text-muted">
+      <i class="bi bi-calendar-check me-1"></i>
+      {{recentLeaves.length}} Total Requests
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-primary h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-title text-white-50">Total Leaves</h6>
+              <h2 class="mb-0 display-6">{{totalLeaves}}</h2>
+            </div>
+            <i class="bi bi-calendar-check fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-warning h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-title text-white-50">Pending</h6>
+              <h2 class="mb-0 display-6">{{pendingCount}}</h2>
+            </div>
+            <i class="bi bi-hourglass-split fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-success h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-title text-white-50">Approved</h6>
+              <h2 class="mb-0 display-6">{{approvedCount}}</h2>
+            </div>
+            <i class="bi bi-check-circle fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-danger h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="card-title text-white-50">Rejected</h6>
+              <h2 class="mb-0 display-6">{{rejectedCount}}</h2>
+            </div>
+            <i class="bi bi-x-circle fs-1 opacity-50"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Leaves Section -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">
+            <i class="bi bi-clock-history me-2"></i>
+            Recent Leave Requests
+          </h5>
+          <a routerLink="/admin/leaves" class="btn btn-sm btn-outline-primary">
+            View All <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="card-body">
+          <!-- Loading Spinner -->
+          @if (loading) {
+            <div class="text-center py-4">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+          }
+
+          <!-- Recent Leaves Table -->
+          @if (!loading) {
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Employee</th>
+                    <th>Type</th>
+                    <th>Duration</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (leave of recentLeaves; track leave) {
+                    <tr>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <i class="bi bi-person-circle me-2 fs-5"></i>
+                          <div>
+                            <div class="fw-bold">{{leave.employeeName}}</div>
+                            <small class="text-muted">ID: {{leave.employeeId}}</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span class="badge bg-info">{{leave.leaveTypeName}}</span>
+                      </td>
+                      <td>
+                        <small>{{leave.startDate | date:'dd/MM/yyyy'}} - {{leave.endDate | date:'dd/MM/yyyy'}}</small>
+                      </td>
+                      <td><span class="badge bg-secondary">{{leave.totalDays}}</span></td>
+                      <td>
+                        <span [class]="getStatusClass(leave.status)">
+                          <i class="bi {{getStatusIcon(leave.status)}} me-1"></i>
+                          {{leave.statusName}}
+                        </span>
+                      </td>
+                      <td>
+                        <small class="text-muted">{{leave.createdAt | date:'dd/MM/yyyy'}}</small>
+                      </td>
+                      <td>
+                        <a [routerLink]="['/admin/leaves', leave.id]" class="btn btn-sm btn-outline-primary">
+                          <i class="bi bi-eye"></i> View
+                        </a>
+                      </td>
+                    </tr>
+                  }
+                  @if (recentLeaves.length === 0) {
+                    <tr>
+                      <td colspan="7" class="text-center py-4">
+                        <i class="bi bi-calendar-x display-6 d-block mb-2 text-muted"></i>
+                        <p class="text-muted mb-0">No recent leave requests found</p>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

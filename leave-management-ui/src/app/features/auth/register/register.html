@@ -1,0 +1,123 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="text-center mb-0">Register New Account</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" class="form-control" id="firstName" formControlName="firstName"
+                  [class.is-invalid]="submitted && f['firstName'].errors">
+                  @if (submitted && f['firstName'].errors) {
+                    <div class="invalid-feedback">
+                      First name is required
+                    </div>
+                  }
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" class="form-control" id="lastName" formControlName="lastName"
+                    [class.is-invalid]="submitted && f['lastName'].errors">
+                    @if (submitted && f['lastName'].errors) {
+                      <div class="invalid-feedback">
+                        Last name is required
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" formControlName="email"
+                    [class.is-invalid]="submitted && f['email'].errors">
+                    @if (submitted && f['email'].errors) {
+                      <div class="invalid-feedback">
+                        @if (f['email'].errors['required']) {
+                          <div>Email is required</div>
+                        }
+                        @if (f['email'].errors['email']) {
+                          <div>Invalid email format</div>
+                        }
+                      </div>
+                    }
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label for="password" class="form-label">Password</label>
+                      <input type="password" class="form-control" id="password" formControlName="password"
+                        [class.is-invalid]="submitted && (f['password'].errors || f['confirmPassword'].errors?.['mustMatch'])">
+                        @if (submitted && f['password'].errors) {
+                          <div class="invalid-feedback">
+                            @if (f['password'].errors['required']) {
+                              <div>Password is required</div>
+                            }
+                            @if (f['password'].errors['minlength']) {
+                              <div>Password must be at least 8 characters</div>
+                            }
+                          </div>
+                        }
+                      </div>
+
+                      <div class="col-md-6 mb-3">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmPassword" formControlName="confirmPassword"
+                          [class.is-invalid]="submitted && f['confirmPassword'].errors">
+                          @if (submitted && f['confirmPassword'].errors) {
+                            <div class="invalid-feedback">
+                              @if (f['confirmPassword'].errors['required']) {
+                                <div>Confirm password is required</div>
+                              }
+                              @if (f['confirmPassword'].errors['mustMatch']) {
+                                <div>Passwords do not match</div>
+                              }
+                            </div>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="row">
+                        <div class="col-md-6 mb-3">
+                          <label for="phoneNumber" class="form-label">Phone Number</label>
+                          <input type="tel" class="form-control" id="phoneNumber" formControlName="phoneNumber">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                          <label for="gender" class="form-label">Gender</label>
+                          <select class="form-control" id="gender" formControlName="gender">
+                            <option value="">Select Gender</option>
+                            @for (gender of genders; track gender) {
+                              <option [value]="gender.value">{{gender.label}}</option>
+                            }
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" id="dateOfBirth" formControlName="dateOfBirth">
+                      </div>
+
+                      <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary" [disabled]="loading">
+                          @if (loading) {
+                            <span class="spinner-border spinner-border-sm me-1"></span>
+                          }
+                          Register
+                        </button>
+                      </div>
+
+                      <div class="text-center mt-3">
+                        Already have an account? <a routerLink="/login">Login</a>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>

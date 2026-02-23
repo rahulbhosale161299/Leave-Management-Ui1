@@ -1,0 +1,88 @@
+<div class="container-fluid mt-4">
+  <h3>Admin Dashboard</h3>
+
+  <!-- Stats Cards -->
+  <div class="row mt-4">
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-primary">
+        <div class="card-body">
+          <h5 class="card-title">Total Leaves</h5>
+          <h2 class="card-text">{{recentLeaves.length}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-warning">
+        <div class="card-body">
+          <h5 class="card-title">Pending</h5>
+          <h2 class="card-text">{{pendingCount}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5 class="card-title">Approved</h5>
+          <h2 class="card-text">{{approvedCount}}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-white bg-info">
+        <div class="card-body">
+          <h5 class="card-title">Employees</h5>
+          <h2 class="card-text">-</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Leaves -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5>Recent Leave Requests</h5>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (leave of recentLeaves; track leave) {
+                <tr>
+                  <td>{{leave.employeeName}}</td>
+                  <td>{{leave.leaveTypeName}}</td>
+                  <td>{{leave.startDate | date:'mediumDate'}}</td>  <!-- Added format -->
+                  <td>{{leave.endDate | date:'mediumDate'}}</td>    <!-- Added format -->
+                  <td>{{leave.totalDays}}</td>
+                  <td>
+                  <span [class]="leave.status === 1 ? 'badge bg-warning' : 
+                                 leave.status === 2 ? 'badge bg-success' : 
+                                 leave.status === 3 ? 'badge bg-danger' : 'badge bg-secondary'">
+                      {{leave.statusName}}
+                    </span>
+                  </td>
+                  <td>
+                    <a [routerLink]="['/admin/leaves', leave.id]" class="btn btn-sm btn-primary">
+                      View
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
